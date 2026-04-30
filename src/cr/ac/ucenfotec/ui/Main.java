@@ -1,6 +1,5 @@
 package cr.ac.ucenfotec.ui;
 
-import cr.ac.ucenfotec.bl.entities.Cita;
 import cr.ac.ucenfotec.bl.entities.Doctor;
 import cr.ac.ucenfotec.bl.entities.Paciente;
 import cr.ac.ucenfotec.bl.logic.AdminSistema;
@@ -35,7 +34,7 @@ public class Main {
             mostrarMenu();
             opcion = Integer.parseInt(br.readLine());
             ejecutarOpcion(opcion);
-        } while (opcion != 7);
+        } while (opcion != 8);
     }
 
     /**
@@ -49,7 +48,8 @@ public class Main {
         System.out.println("4. Listar doctores");
         System.out.println("5. Crear cita");
         System.out.println("6. Listar citas");
-        System.out.println("7. Salir");
+        System.out.println("7. Listar todas las personas");
+        System.out.println("8. Salir");
         System.out.print("Seleccione una opcion: ");
     }
 
@@ -77,6 +77,9 @@ public class Main {
                 listarCitas();
                 break;
             case 7:
+                listarPersonas();
+                break;
+            case 8:
                 System.out.println("Gracias por usar el sistema.");
                 break;
             default:
@@ -170,6 +173,11 @@ public class Main {
     public static void listarCitas() {
         System.out.println("\nLISTA DE CITAS");
         mostrarLista(sistema.listarCitas(), "No hay citas registradas.");
+    }
+
+    public static void listarPersonas() {
+        System.out.println("\nLISTA DE PERSONAS");
+        mostrarLista(sistema.listarPersonas(), "No hay personas registradas.");
     }
 
     /**
